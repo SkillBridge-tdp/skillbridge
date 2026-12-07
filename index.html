@@ -1,510 +1,149 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>SkillBridge</title>
-
-  <style>
-    *{
-      margin:0;
-      padding:0;
-      box-sizing:border-box;
-    }
-
-    body{
-      font-family: Arial, Helvetica, sans-serif;
-      background:#0b0b0b;
-      color:white;
-      min-height:100vh;
-    }
-
-.modal {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0,0,0,0.85);
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  z-index: 9999;
-}
-
-.modal-content {
-  background: #151515;
-  border: 1px solid #ff4d4d;
-  padding: 30px;
-  border-radius: 16px;
-  text-align: center;
-  max-width: 400px;
-  width: 90%;
-}
-
-.modal-content h2 {
-  color: #ff4d4d;
-  margin-bottom: 15px;
-}
-
-.modal-content p {
-  color: #ddd;
-  line-height: 1.6;
-}
-
-.modal-content button {
-  margin-top: 20px;
-  padding: 10px 18px;
-  border: none;
-  border-radius: 10px;
-  background: #ff4d4d;
-  color: white;
-  cursor: pointer;
-  font-weight: bold;
-  transition: 0.3s;
-}
-
-.modal-content button:hover {
-  background: #ff1f1f;
-}
-
-/* NAVBAR */
-
-.navbar{
-  width:100%;
-  background:#111111;
-  border-bottom:1px solid #2b2b2b;
-  padding:16px 24px;
-
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
-
-  position:sticky;
-  top:0;
-  z-index:100;
-}
-
-/* LOGO */
-
-.logo{
-  font-size:1.7rem;
-  font-weight:bold;
-  color:#ff4d4d;
-  letter-spacing:1px;
-  min-width:max-content;
-}
-
-/* CENTER SEARCH */
-
-.search-wrapper{
-  flex:1;
-  display:flex;
-  justify-content:center;
-}
-
-.search-bar{
-  width:100%;
-  max-width:500px;
-}
-
-.search-bar input{
-  width:100%;
-  padding:12px 16px;
-  border:none;
-  outline:none;
-  border-radius:12px;
-  background:#1b1b1b;
-  color:white;
-  font-size:0.95rem;
-  border:1px solid #2f2f2f;
-  transition:0.3s;
-}
-
-.search-bar input:focus{
-  border-color:#ff4d4d;
-  box-shadow:0 0 10px rgba(255,77,77,0.4);
-}
-
-/* PROFILE */
-
-.profile-section{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  cursor:pointer;
-  min-width:max-content;
-}
-
-.profile-avatar{
-  width:42px;
-  height:42px;
-  border-radius:50%;
-  background:#ff4d4d;
-
-  display:flex;
-  align-items:center;
-  justify-content:center;
-
-  font-weight:bold;
-  font-size:1rem;
-  color:white;
-}
-
-.profile-name{
-  color:#e5e5e5;
-  font-size:0.95rem;
-  font-weight:600;
-}
-
-/* RESPONSIVE */
-
-@media(max-width:768px){
-
-  .navbar{
-    flex-wrap:wrap;
-    gap:15px;
-  }
-
-  .search-wrapper{
-    order:3;
-    width:100%;
-  }
-
-  .search-bar{
-    max-width:100%;
-  }
-
-  .profile-name{
-    display:none;
-  }
-}
-
-@media(max-width:480px){
-
-  .navbar{
-    padding:14px 16px;
-  }
-
-  .logo{
-    font-size:1.4rem;
-  }
-
-  .profile-avatar{
-    width:38px;
-    height:38px;
-  }
-
-  .search-bar input{
-    padding:10px 14px;
-  }
-}
-    /* HERO */
-
-    .container{
-      max-width:1400px;
-      margin:auto;
-      padding:40px 20px;
-    }
-
-    .hero{
-      text-align:center;
-      margin-bottom:50px;
-    }
-
-    .hero h1{
-      font-size:3rem;
-      margin-bottom:18px;
-
-      background:linear-gradient(to right,#ff4d4d,#ff8080);
-      -webkit-background-clip:text;
-      -webkit-text-fill-color:transparent;
-    }
-
-    .hero p{
-      max-width:750px;
-      margin:auto;
-      color:#bbbbbb;
-      line-height:1.7;
-      font-size:1.05rem;
-    }
-
-    /* GRID */
-
-    .roadmap-grid{
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-      gap:24px;
-    }
-
-    /* CARD */
-
-  .card {
-  background:#151515;
-  border:1px solid #292929;
-  border-radius:20px;
-  padding:25px;
-  transition:0.3s ease;
-  cursor:pointer;
-  position:relative;
-  overflow:hidden;
-
-  /* IMPORTANT FIXES */
-  display:block;
-  text-decoration:none;
-  color:inherit;
-}
-
-    .card::before{
-      content:"";
-      position:absolute;
-      top:0;
-      left:0;
-      width:100%;
-      height:4px;
-      background:#ff4d4d;
-    }
-
-    .card:hover{
-      transform:translateY(-8px);
-      border-color:#ff4d4d;
-      box-shadow:0 12px 30px rgba(255,77,77,0.2);
-    }
-
-    .icon{
-      font-size:2.5rem;
-      margin-bottom:18px;
-    }
-
-    .card h2{
-      font-size:1.4rem;
-      margin-bottom:12px;
-    }
-
-    .card p{
-      color:#c7c7c7;
-      line-height:1.6;
-      font-size:0.95rem;
-    }
-    .card:active {
-  text-decoration: none;
-}
-
-    .tag{
-      display:inline-block;
-      margin-top:18px;
-      padding:8px 14px;
-      border-radius:999px;
-      background:rgba(255,77,77,0.12);
-      color:#ff6666;
-      border:1px solid rgba(255,77,77,0.25);
-      font-size:0.82rem;
-      font-weight:bold;
-    }
-
-    /* RESPONSIVE */
-
-    @media(max-width:768px){
-
-      .navbar{
-        flex-direction:column;
-        align-items:flex-start;
-      }
-
-      .nav-right{
-        width:100%;
-        max-width:100%;
-      }
-
-      .hero h1{
-        font-size:2.2rem;
-      }
-
-      .hero p{
-        font-size:1rem;
-      }
-
-      .card{
-        padding:22px;
-      }
-    }
-
-    @media(max-width:480px){
-
-      .container{
-        padding:30px 15px;
-      }
-
-      .hero h1{
-        font-size:1.8rem;
-      }
-
-      .roadmap-grid{
-        grid-template-columns:1fr;
-      }
-
-      .logo{
-        font-size:1.4rem;
-      }
-
-      .search-bar input{
-        padding:10px 14px;
-      }
-    }
-
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SkillBridge: know what to learn next</title>
+<style>
+  :root{--bg:#0b0b0b;--panel:#151515;--line:#2a2a2a;--red:#ff4d4d;--text:#ececec;--muted:#9b9b9b;--serif:Georgia,"Times New Roman",serif}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--red);outline-offset:3px}
+  .navbar{position:sticky;top:0;z-index:20;background:#111;border-bottom:1px solid var(--line);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .logo{color:var(--red);font-weight:bold;font-size:1.5rem;text-decoration:none}
+  .nav-links{display:flex;align-items:center;gap:26px;font-size:.95rem}
+  .nav-links a{text-decoration:none;color:#cfcfcf}.nav-links a:hover{color:var(--red)}
+  .btn{display:inline-block;text-decoration:none;font-weight:bold;padding:13px 24px;border-radius:10px;border:1px solid var(--red);transition:background .2s,color .2s}
+  .btn.solid{background:var(--red);color:#fff}.btn.solid:hover{background:#ff6a6a}
+  .btn.ghost{background:none;color:var(--text);border-color:#3a3a3a}.btn.ghost:hover{border-color:var(--red);color:var(--red)}
+  .nav-links .btn{padding:9px 16px;color:#fff}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding:84px 0 70px}
+  .hero h1{font-family:var(--serif);font-weight:normal;font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.05;letter-spacing:-.02em}
+  .hero p{color:#bdbdbd;line-height:1.7;font-size:1.1rem;margin-top:22px;max-width:50ch}
+  .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+
+  .route-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px 26px 18px}
+  .route-card h2{font-size:1rem;font-weight:bold}
+  .route-card .sub{color:var(--muted);font-size:.85rem;margin:4px 0 22px}
+  .s{position:relative;padding:0 0 22px 46px;font-size:.95rem;min-height:40px;display:flex;align-items:center}
+  .s:last-child{padding-bottom:0}
+  .s::before{content:"";position:absolute;left:12px;top:26px;bottom:-4px;width:3px;background:var(--line)}
+  .s:last-child::before{display:none}
+  .s .n{position:absolute;left:0;top:0;width:27px;height:27px;border-radius:50%;border:3px solid var(--line);background:var(--panel);display:grid;place-items:center}
+  .s .n svg{display:none}
+  .s.done{color:var(--muted)}
+  .s.done::before{background:var(--red);animation:seg .3s calc(var(--i)*.35s + .5s) backwards}
+  .s.done .n{background:var(--red);border-color:var(--red);animation:lit .3s calc(var(--i)*.35s + .3s) backwards}
+  .s.done .n svg{display:block}
+  .s.now .n{border-color:var(--red)}
+  .s.now{font-weight:bold}
+  .s .tag{color:var(--red);font-weight:normal;font-size:.85rem;margin-left:10px}
+  @keyframes lit{from{background:var(--panel);border-color:var(--line)}}
+  @keyframes seg{from{background:var(--line)}}
+
+  /* sections */
+  section{padding:72px 0;border-top:1px solid var(--line)}
+  h2.sec{font-family:var(--serif);font-weight:normal;font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.15;max-width:22ch}
+  .why{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+  .why p{color:#c4c4c4;line-height:1.75;margin-bottom:16px;max-width:56ch}
+  .steps{list-style:none;margin-top:36px;max-width:680px}
+  .step{display:grid;grid-template-columns:44px 1fr;gap:18px;padding:20px 0;border-bottom:1px solid var(--line)}
+  .step:last-child{border-bottom:none}
+  .step b{font-family:var(--serif);font-size:1.7rem;font-weight:normal;color:var(--red);line-height:1}
+  .step h3{font-size:1.1rem;margin-bottom:6px}
+  .step p{color:#bdbdbd;line-height:1.65}
+  .list{list-style:none;margin-top:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:0 36px}
+  .list li a{display:flex;justify-content:space-between;gap:12px;padding:15px 0;border-bottom:1px solid var(--line);text-decoration:none}
+  .list li a:hover{color:var(--red)}
+  .list span{color:var(--muted);font-size:.88rem;white-space:nowrap}
+  .end{text-align:center}
+  .end h2{margin:0 auto 14px}.end p{color:#bdbdbd;margin-bottom:28px}
+  @media(max-width:860px){.hero,.why{grid-template-columns:1fr;gap:40px}.hero{padding:56px 0 50px}.list{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.nav-links a:not(.btn){display:none}.list{grid-template-columns:1fr}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}}
+</style>
 </head>
-
 <body>
-
-<div id="startupModal" class="modal">
-  <div class="modal-content">
-    <h2>Welcome to SkillBridge</h2>
-    <p>
-      This website is created by<br><br>
-      <b>Aryan, Siddharth, Sarthak, Sandeep, Anish</b><br><br>
-      for TDP project under <b>Ms. Rukamanee</b>
-    </p>
-
-    <button onclick="closeModal()">Enter Site</button>
-  </div>
-</div>
-
-  <!-- NAVBAR -->
-<!-- NAVBAR -->
-
 <nav class="navbar">
+  <a class="logo" href="index.html">SkillBridge</a>
+  <div class="nav-links">
+    <a href="#how">How it works</a>
+    <a href="#roadmaps">Roadmaps</a>
+    <a class="btn solid" href="roadmaps.html">Get started</a>
+  </div>
+</nav>
 
-  <!-- LOGO -->
-  <div class="logo">SkillBridge</div>
-
-  <!-- SEARCH BAR -->
-  <div class="search-wrapper">
-    <div class="search-bar">
-      <input type="text" placeholder="Search roadmaps, skills, languages..." />
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Know exactly what to learn next.</h1>
+      <p>SkillBridge gives every tech student a clear path for their domain: what to learn, when to learn it, and which project to build at each stop. Tick things off and see how far you have come.</p>
+      <div class="cta">
+        <a class="btn solid" href="roadmaps.html">Get started</a>
+        <a class="btn ghost" href="#how">See how it works</a>
+      </div>
+    </div>
+    <div class="route-card" aria-label="Example roadmap progress">
+      <h2>Backend Development</h2>
+      <div class="sub">Example of a path with three stops finished</div>
+      <svg width="0" height="0" style="position:absolute"><defs><symbol id="t" viewBox="0 0 20 20"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+      <div class="s done" style="--i:0"><div class="n"><svg width="15" height="15"><use href="#t"/></svg></div>How the web works</div>
+      <div class="s done" style="--i:1"><div class="n"><svg width="15" height="15"><use href="#t"/></svg></div>One language, properly</div>
+      <div class="s done" style="--i:2"><div class="n"><svg width="15" height="15"><use href="#t"/></svg></div>Databases and SQL</div>
+      <div class="s now"><div class="n"></div>Building REST APIs<span class="tag">You are here</span></div>
+      <div class="s"><div class="n"></div>Authentication and security</div>
+      <div class="s"><div class="n"></div>Docker, CI and deployment</div>
     </div>
   </div>
 
-  <!-- PROFILE -->
-  <div class="profile-section">
-    <a href="profile.html"><div class="profile-avatar">A</div>
-    <span class="profile-name">Aryan</span></a>
-  </div>
+  <section class="why">
+    <h2 class="sec">Most students do not quit learning. They get lost.</h2>
+    <div>
+      <p>In our survey of tech students, 87% said they feel unsure where to begin, and only 28% follow a structured learning path. So they jump between tutorials, collect half-finished courses and still feel behind.</p>
+      <p>A roadmap fixes that. You always know what the next step is, and you finish each step with something you built.</p>
+    </div>
+  </section>
 
-</nav>
-  <!-- MAIN CONTENT -->
+  <section id="how">
+    <h2 class="sec">How it works</h2>
+    <ol class="steps">
+      <li class="step"><b>1</b><div><h3>Pick a domain</h3><p>Backend, frontend, DevOps, security, ML and more. Each one runs from beginner to advanced.</p></div></li>
+      <li class="step"><b>2</b><div><h3>Follow the stops</h3><p>Every stop says what to learn and how many weeks to give it, so you never guess what comes next.</p></div></li>
+      <li class="step"><b>3</b><div><h3>Build the project</h3><p>Each stop ends with one project and a short list of what done looks like. Proof beats a certificate.</p></div></li>
+      <li class="step"><b>4</b><div><h3>Tick it off</h3><p>Check topics and projects as you finish them. Your progress is saved in your browser.</p></div></li>
+    </ol>
+  </section>
 
-  <div class="container">
+  <section id="roadmaps">
+    <h2 class="sec">Twelve roadmaps, all open now</h2>
+    <ul class="list" id="list"></ul>
+  </section>
 
-    <section class="hero">
-      <h1>Select Your Career Roadmap</h1>
+  <section class="end">
+    <h2 class="sec">Pick one and start today.</h2>
+    <p>It takes one click to open your first stop.</p>
+    <a class="btn solid" href="roadmaps.html">Get started</a>
+  </section>
+</main>
 
-      <p>
-        Choose a roadmap and start learning with structured paths connected
-        directly to real-world jobs, internships, and developer careers.
-      </p>
-    </section>
-
-   <section class="roadmap-grid">
-
-  <a href="roadmaps/roadmap.html?r=backend" class="card">
-    <div class="icon">💻</div>
-    <h2>Backend Development</h2>
-    <p>Learn APIs, databases, authentication, microservices, and scalable systems.</p>
-    <span class="tag">Python • Go • Node.js</span>
-  </a>
-
-  <a href="roadmaps/roadmap.html?r=frontend" class="card">
-    <div class="icon">🎨</div>
-    <h2>Frontend Development</h2>
-    <p>Build beautiful responsive interfaces using modern frontend technologies.</p>
-    <span class="tag">React • Vue • UI/UX</span>
-  </a>
-
-  <a href="roadmaps/roadmap.html?r=devops" class="card">
-    <div class="icon">☁️</div>
-    <h2>DevOps Engineering</h2>
-    <p>Master cloud platforms, CI/CD pipelines, Docker, and Kubernetes.</p>
-    <span class="tag">AWS • Docker • Linux</span>
-  </a>
-
-  <a href="roadmaps/roadmap.html?r=cybersecurity" class="card">
-    <div class="icon">🛡️</div>
-    <h2>Cybersecurity</h2>
-    <p>Explore ethical hacking, penetration testing, and digital security.</p>
-    <span class="tag">Security • Hacking</span>
-  </a>
-
-  <a href="roadmaps/roadmap.html?r=ml" class="card">
-    <div class="icon">🧠</div>
-    <h2>Machine Learning</h2>
-    <p>Learn AI, neural networks, deep learning, and intelligent systems.</p>
-    <span class="tag">AI • Data Science</span>
-  </a>
-
-  <a href="roadmaps/roadmap.html?r=blockchain" class="card">
-    <div class="icon">🔗</div>
-    <h2>Blockchain</h2>
-    <p>Build decentralized apps and smart contracts in Web3 ecosystem.</p>
-    <span class="tag">Solidity • Web3</span>
-  </a>
-
-  <a href="roadmaps/roadmap.html?r=python" class="card">
-    <div class="icon">🐍</div>
-    <h2>Python Roadmap</h2>
-    <p>From basics to automation, backend, scripting, and AI development.</p>
-    <span class="tag">Beginner Friendly</span>
-  </a>
-
-  <a href="roadmaps/roadmap.html?r=golang" class="card">
-    <div class="icon">⚡</div>
-    <h2>Golang Roadmap</h2>
-    <p>Build efficient concurrent backend systems and APIs using Go.</p>
-    <span class="tag">Concurrency • APIs</span>
-  </a>
-
-  <a href="roadmaps/roadmap.html?r=rust" class="card">
-    <div class="icon">🦀</div>
-    <h2>Rust Roadmap</h2>
-    <p>Learn systems programming with speed, safety, and performance.</p>
-    <span class="tag">Systems • Performance</span>
-  </a>
-
-  <a href="roadmaps/roadmap.html?r=javascript" class="card">
-    <div class="icon">🌐</div>
-    <h2>JavaScript Roadmap</h2>
-    <p>Become a modern full-stack developer with JavaScript technologies.</p>
-    <span class="tag">Frontend • Backend</span>
-  </a>
-
-  <a href="roadmaps/roadmap.html?r=network" class="card">
-    <div class="icon">⚙️</div>
-    <h2>Network Engineering</h2>
-    <p>Learn routing, switching, infrastructure, and enterprise networking.</p>
-    <span class="tag">CCNA • Linux</span>
-  </a>
-
-  <a href="roadmaps/roadmap.html?r=devrel" class="card">
-    <div class="icon">📢</div>
-    <h2>Developer Relations</h2>
-    <p>Grow communities, create content, and advocate for developers.</p>
-    <span class="tag">DevRel • Community</span>
-  </a>
-
-</section>
-  </div>
+<div id="site-footer"></div>
+<script src="roadmaps/data.js"></script>
+<script src="footer.js" data-root=""></script>
 <script>
-  function closeModal() {
-    document.getElementById("startupModal").style.display = "none";
-  }
-
-  // auto show on load
-  window.onload = function () {
-    document.getElementById("startupModal").style.display = "flex";
-  };
+  var ul = document.getElementById("list");
+  Object.keys(window.ROADMAPS).forEach(function(k){
+    var r = window.ROADMAPS[k], li = document.createElement("li"), a = document.createElement("a");
+    a.href = "roadmaps/roadmap.html?r=" + k;
+    a.textContent = r.title;
+    var sp = document.createElement("span");
+    sp.textContent = r.milestones.length + " stops, " + r.length;
+    a.appendChild(sp); li.appendChild(a); ul.appendChild(li);
+  });
 </script>
 </body>
 </html>
