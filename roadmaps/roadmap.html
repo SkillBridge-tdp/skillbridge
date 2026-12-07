@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Roadmap - SkillBridge</title>
+<style>
+  :root{
+    --bg:#0b0b0b; --panel:#151515; --line:#2a2a2a; --red:#ff4d4d;
+    --text:#ececec; --muted:#9b9b9b; --serif:Georgia,"Times New Roman",serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+  .navbar{background:#111;border-bottom:1px solid var(--line);padding:16px 24px;display:flex;justify-content:space-between;align-items:center}
+  .logo{color:var(--red);font-size:1.5rem;font-weight:bold;text-decoration:none}
+  .back{text-decoration:none;border:1px solid #333;padding:8px 14px;border-radius:10px;transition:.2s}
+  .back:hover{border-color:var(--red);color:var(--red)}
+
+  .wrap{max-width:820px;margin:0 auto;padding:48px 20px 90px}
+
+  header h1{font-family:var(--serif);font-weight:normal;font-size:clamp(2rem,6vw,3.2rem);line-height:1.1;letter-spacing:-.01em}
+  header p{color:#bdbdbd;line-height:1.7;margin-top:16px;max-width:62ch}
+  .facts{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:20px;color:var(--muted);font-size:.92rem}
+
+  .progress{position:sticky;top:0;z-index:5;background:var(--bg);padding:16px 0 14px;margin-top:28px;border-bottom:1px solid var(--line)}
+  .progress-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:.92rem}
+  .progress-row strong{font-size:1.05rem}
+  .bar{height:6px;background:var(--line);border-radius:3px;margin-top:10px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--red);transition:width .35s ease}
+  .reset{background:none;border:none;color:var(--muted);font:inherit;font-size:.85rem;cursor:pointer;text-decoration:underline}
+  .reset:hover{color:var(--red)}
+
+  /* the line */
+  .route{margin-top:36px;list-style:none}
+  .stop{position:relative;padding:0 0 56px 64px}
+  .stop:last-child{padding-bottom:0}
+  .stop::before{content:"";position:absolute;left:19px;top:42px;bottom:-2px;width:3px;background:var(--line)}
+  .stop:last-child::before{display:none}
+  .stop.done::before{background:var(--red)}
+  .node{position:absolute;left:0;top:0;width:41px;height:41px;border-radius:50%;background:var(--bg);border:3px solid var(--line);
+        display:grid;place-items:center;font-weight:bold;font-size:.95rem;color:var(--muted);transition:background .2s,border-color .2s}
+  .stop.current .node{border-color:var(--red);color:var(--text)}
+  .stop.done .node{background:var(--red);border-color:var(--red);color:#fff}
+  .stop.done .node span{display:none}
+  .stop .node svg{display:none}
+  .stop.done .node svg{display:block}
+
+  .stop h2{font-family:var(--serif);font-weight:normal;font-size:1.6rem;line-height:1.2;padding-top:4px}
+  .when{color:var(--muted);font-size:.9rem;margin-top:6px}
+  .here{color:var(--red);margin-left:10px}
+  .goal{color:#c9c9c9;line-height:1.65;margin-top:14px;max-width:62ch}
+  .count{color:var(--muted);font-size:.85rem;margin-top:22px}
+
+  .check{display:flex;gap:12px;align-items:flex-start;padding:9px 0;cursor:pointer;line-height:1.5}
+  .check input{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;margin-top:1px;border:2px solid #555;border-radius:4px;background:transparent;cursor:pointer;transition:background .15s,border-color .15s}
+  .check input:checked{background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat;border-color:var(--red)}
+  .check input:checked + span{color:var(--muted);text-decoration:line-through;text-decoration-color:#555}
+
+  .project{margin-top:22px;border-left:3px solid var(--red);background:var(--panel);padding:18px 20px 12px;border-radius:0 12px 12px 0}
+  .project h3{font-size:1.05rem}
+  .project .kind{color:var(--red);font-size:.85rem;margin-bottom:4px}
+  .project p{color:#c9c9c9;line-height:1.65;margin-top:8px;font-size:.95rem}
+  .project ul{margin:12px 0 4px 18px;color:var(--muted);font-size:.9rem;line-height:1.7}
+  .project .check{border-top:1px solid var(--line);margin-top:10px;padding-top:14px;font-weight:bold}
+
+  .missing{margin:80px auto;max-width:460px;text-align:center;line-height:1.7;color:#c9c9c9}
+  .missing a{color:var(--red)}
+
+  @media (max-width:520px){
+    .stop{padding-left:54px}
+    .node{width:35px;height:35px}
+    .stop::before{left:16px;top:36px}
+    .stop h2{font-size:1.35rem}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <a class="logo" href="../index.html">SkillBridge</a>
+  <a class="back" href="../index.html">Back to roadmaps</a>
+</nav>
+<main class="wrap" id="app"></main>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  var app = document.getElementById("app");
+  var slug = new URLSearchParams(location.search).get("r");
+  var rm = window.ROADMAPS && window.ROADMAPS[slug];
+
+  if(!rm){
+    location.replace("soon.html");
+    return;
+  }
+  document.title = rm.title + " roadmap - SkillBridge";
+
+  var KEY = "skillbridge:progress:" + slug;
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ state = {}; }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
+
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+
+  var tick = '<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  function box(id, text){
+    return '<label class="check"><input type="checkbox" data-id="'+id+'"'+(state[id]?' checked':'')+'><span>'+esc(text)+'</span></label>';
+  }
+
+  var html = '<header><h1>'+esc(rm.title)+'</h1><p>'+esc(rm.blurb)+'</p>'+
+    '<div class="facts"><span>'+esc(rm.length)+'</span><span>'+esc(rm.pace)+'</span><span>'+rm.milestones.length+' stops</span></div></header>'+
+    '<div class="progress"><div class="progress-row"><span><strong id="pct">0%</strong> <span id="tally"></span></span>'+
+    '<button class="reset" id="reset" type="button">Reset progress</button></div><div class="bar"><i id="fill"></i></div></div>'+
+    '<ol class="route">';
+
+  rm.milestones.forEach(function(m, i){
+    var n = i+1, ids = [];
+    html += '<li class="stop" id="stop-'+n+'"><div class="node">'+tick+'<span>'+n+'</span></div>'+
+      '<h2>'+esc(m.title)+'</h2><div class="when">'+esc(m.weeks)+'<span class="here" hidden>You are here</span></div>'+
+      '<p class="goal">'+esc(m.goal)+'</p><div class="count"></div>';
+    m.topics.forEach(function(t, j){ var id = n+":t"+j; ids.push(id); html += box(id, t); });
+    var pid = n+":p"; ids.push(pid);
+    html += '<div class="project"><div class="kind">Project for this stop</div><h3>'+esc(m.project.title)+'</h3><p>'+esc(m.project.brief)+'</p><ul>'+
+      m.project.done.map(function(d){ return '<li>'+esc(d)+'</li>'; }).join('')+'</ul>'+
+      box(pid, "I built and pushed this project")+'</div></li>';
+    m._ids = ids;
+  });
+  html += '</ol>';
+  app.innerHTML = html;
+
+  function update(){
+    var total = 0, done = 0, currentSet = false;
+    rm.milestones.forEach(function(m, i){
+      var el = document.getElementById("stop-"+(i+1));
+      var d = m._ids.filter(function(id){ return state[id]; }).length;
+      var complete = d === m._ids.length;
+      total += m._ids.length; done += d;
+      el.classList.toggle("done", complete);
+      var isCur = !complete && !currentSet;
+      if(isCur) currentSet = true;
+      el.classList.toggle("current", isCur);
+      el.querySelector(".here").hidden = !(isCur && d > 0);
+      el.querySelector(".count").textContent = d + " of " + m._ids.length + " done";
+    });
+    var pct = total ? Math.round(done/total*100) : 0;
+    document.getElementById("pct").textContent = pct + "%";
+    document.getElementById("tally").textContent = done + " of " + total + " tasks";
+    document.getElementById("fill").style.width = pct + "%";
+  }
+
+  app.addEventListener("change", function(e){
+    var id = e.target.getAttribute("data-id");
+    if(!id) return;
+    if(e.target.checked) state[id] = 1; else delete state[id];
+    save(); update();
+  });
+  document.getElementById("reset").addEventListener("click", function(){
+    if(!window.confirm("Clear all progress on this roadmap?")) return;
+    state = {}; save();
+    app.querySelectorAll("input[data-id]").forEach(function(c){ c.checked = false; });
+    update();
+  });
+  update();
+})();
+</script>
+</body>
+</html>
