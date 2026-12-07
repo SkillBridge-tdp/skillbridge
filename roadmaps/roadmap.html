@@ -120,7 +120,7 @@
   rm.milestones.forEach(function(m, i){
     var n = i+1, ids = [];
     html += '<li class="stop" id="stop-'+n+'"><div class="node">'+tick+'<span>'+n+'</span></div>'+
-      '<h2>'+esc(m.title)+'</h2><div class="when">'+esc(m.weeks)+'<span class="here" hidden>You are here</span></div>'+
+      '<h2>'+esc(m.title)+'</h2><div class="when">'+esc(m.weeks)+(m.level?', '+esc(m.level.toLowerCase())+' level':'')+'<span class="here" hidden>You are here</span></div>'+
       '<p class="goal">'+esc(m.goal)+'</p><div class="count"></div>';
     m.topics.forEach(function(t, j){ var id = n+":t"+j; ids.push(id); html += box(id, t); });
     var pid = n+":p"; ids.push(pid);
